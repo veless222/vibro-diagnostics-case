@@ -1,3 +1,5 @@
+![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)
+
 # Вибродиагностика: от сырого спектра до проверяемого отчёта
 
 **Sanitized case study.** Без клиентских данных, без проприетарного кода и без доступа к OT.
