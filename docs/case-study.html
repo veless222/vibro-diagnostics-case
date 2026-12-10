@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Вибродиагностика — case study</title>
+<style>
+:root{--navy:#06131f;--ink:#102a3a;--body:#354f60;--muted:#6b8190;--line:#d8e5ea;--bg:#f4f8f8;--card:#fff;--teal:#0f766e;--green:#0d9488;--cyan:#0891b2;--amber:#b45309;--red:#be123c}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:var(--ink);font-family:"DejaVu Sans","Liberation Sans",sans-serif;font-size:9.7pt;line-height:1.5}
+@page{size:A4;margin:0}
+.page{position:relative;width:210mm;height:297mm;padding:16mm 16mm 13mm;overflow:hidden;background:var(--bg);page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+.page:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 230px at 94% 0%,rgba(13,148,136,.07),transparent 65%),radial-gradient(320px 220px at 0% 100%,rgba(8,145,178,.04),transparent 60%)}
+.cover{padding:0}.cover img{display:block;width:210mm;height:297mm;object-fit:cover}
+.foot{position:absolute;left:16mm;right:16mm;bottom:7mm;z-index:2;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:3mm;font-size:7pt;letter-spacing:.12em;color:#71879c;text-transform:uppercase}
+.pnum{font-variant-numeric:tabular-nums}
+.header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-bottom:8mm}
+.brandline{display:flex;align-items:center;gap:3mm}.mark{width:8mm;height:8mm;border-radius:2mm;display:grid;place-items:center;background:linear-gradient(135deg,#5eead4,#14b8a6);color:#031018;font-weight:800;font-size:13pt}
+.brandline b{font-size:8pt;letter-spacing:.2em;display:block}.brandline small{font-size:6pt;letter-spacing:.22em;color:#7b95b2;display:block;margin-top:1px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:1.5mm 3mm;font-size:6.5pt;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;background:rgba(255,255,255,.6)}
+.kicker{position:relative;z-index:2;font-size:7pt;letter-spacing:.3em;color:var(--teal);text-transform:uppercase;margin:0 0 3mm}
+h1{font-size:27pt;line-height:1.03;letter-spacing:-.035em;margin:0 0 4mm;font-weight:800}
+h2{font-size:20pt;line-height:1.08;letter-spacing:-.03em;margin:0 0 3.5mm;font-weight:800}
+h3{font-size:10.5pt;line-height:1.3;margin:0 0 2mm;letter-spacing:-.01em}
+p{position:relative;z-index:2;margin:0 0 3.2mm;color:var(--body)}
+.lead{font-size:11pt;line-height:1.55;color:#274854;max-width:172mm}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3.2mm}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.8mm}
+.card{position:relative;z-index:2;border:1px solid var(--line);border-radius:3.5mm;background:var(--card);padding:4.2mm 4.6mm;break-inside:avoid}
+.card h3{color:var(--ink)}.card p{font-size:8.7pt;margin:0;color:var(--body)}
+.card .num{font-family:"DejaVu Sans Mono",monospace;font-size:7pt;letter-spacing:.12em;color:var(--teal);margin-bottom:2mm}
+.card.accent{border-color:rgba(13,148,136,.3);background:linear-gradient(160deg,#f5fdfa,#fff)}
+.card.warn{border-color:rgba(180,83,9,.3);background:linear-gradient(160deg,#fffaf2,#fff)}
+.card.good{border-color:rgba(8,145,178,.28);background:linear-gradient(160deg,#f5fbff,#fff)}
+.quote{position:relative;z-index:2;border-left:1mm solid var(--teal);background:rgba(13,148,136,.06);padding:4mm 5mm;border-radius:0 3mm 3mm 0;font-size:10pt;line-height:1.55;color:#155e56;margin:4mm 0}
+.bullets{position:relative;z-index:2;margin:0;padding:0;list-style:none}
+.bullets li{position:relative;padding-left:6mm;margin:0 0 2.2mm;color:var(--body);font-size:9pt;line-height:1.5}
+.bullets li:before{content:"—";position:absolute;left:0;color:var(--teal);font-weight:700}
+.shot{display:block;width:100%;height:auto;border:1px solid #b9d3d5;border-radius:3mm;box-shadow:0 3mm 9mm rgba(7,20,35,.16);break-inside:avoid}
+.caption{position:relative;z-index:2;font-size:7.4pt;color:var(--muted);line-height:1.45;margin-top:2.2mm}.caption b{color:var(--body)}
+.arch{width:100%;height:auto;border-radius:2mm;border:1px solid #b9d3d5;display:block}
+.flow{display:flex;align-items:stretch;gap:1.8mm;margin-top:3mm}
+.flow .step{flex:1;border:1px solid var(--line);border-radius:2.6mm;background:#fff;padding:2.8mm 2.6mm;min-width:0}
+.flow .step b{display:block;font-size:7pt;letter-spacing:.09em;color:var(--teal);margin-bottom:1.2mm}
+.flow .step span{display:block;font-size:7.2pt;line-height:1.35;color:var(--body)}
+.flow .arrow{display:grid;place-items:center;color:#6aa7a5;font-size:12pt;flex:0 0 4mm}
+table{position:relative;z-index:2;width:100%;border-collapse:collapse;font-size:8pt;line-height:1.4}
+th{background:#e8f4f2;color:#12433d;text-align:left;font-size:7pt;letter-spacing:.12em;text-transform:uppercase;padding:2.2mm 2.4mm;border-bottom:1px solid var(--line)}
+td{padding:2.1mm 2.4mm;border-bottom:1px solid #e2eeed;vertical-align:top;color:var(--body)}td b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:1.8mm;position:relative;z-index:2}
+.chip{border:1px solid var(--line);border-radius:99px;padding:1.2mm 2.6mm;font-size:7pt;color:#3e5b60;background:rgba(255,255,255,.65)}
+.chip.cy{border-color:rgba(13,148,136,.35);color:#0f766e}.chip.am{border-color:rgba(180,83,9,.35);color:#b45309}
+.kv{display:flex;justify-content:space-between;gap:3mm;border-top:1px solid #e2eeed;padding:2mm 0;font-size:8pt;color:var(--muted)}.kv:first-child{border-top:0}.kv b{color:var(--ink);text-align:right;font-weight:600}
+.callout{position:relative;z-index:2;border:1px solid #f0d5a8;background:#fff8ec;border-radius:3mm;padding:3.6mm 4.2mm;font-size:8.4pt;line-height:1.5;color:#70460f}
+.divider{height:1px;background:var(--line);margin:4mm 0;position:relative;z-index:2}
+.code{position:relative;z-index:2;background:#0b1c26;color:#d5f5ef;border-radius:3mm;padding:3.8mm 4.2mm;font-family:"DejaVu Sans Mono",monospace;font-size:7.2pt;line-height:1.55;overflow:hidden}
+.code .k{color:#5eead4}.code .m{color:#fbbf24}.code .c{color:#7f9ca5}
+.json{font-family:"DejaVu Sans Mono",monospace;font-size:7pt;line-height:1.5;color:#d5f5ef;background:#0b1c26;border-radius:3mm;padding:3.8mm;overflow:hidden;position:relative;z-index:2}
+.end{position:relative;z-index:2;margin-top:7mm;border-top:1px solid rgba(94,234,212,.22);padding-top:5mm;display:flex;justify-content:space-between;gap:8mm;align-items:flex-start}
+.end .big{font-size:22pt;line-height:1.1;letter-spacing:-.03em;margin:0 0 3mm}
+.end a{color:#5eead4;text-decoration:none}
+.stat{position:relative;z-index:2;border:1px solid var(--line);border-radius:3mm;background:#fff;padding:3.6mm}
+.stat .n{font-size:17pt;font-weight:800;letter-spacing:-.03em;margin:0 0 1mm}.stat .l{font-size:7pt;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.dark{background:var(--navy);color:#e8f0fc}
+.dark:before{background:radial-gradient(520px 300px at 90% 0%,rgba(20,184,166,.14),transparent 60%)}
+.dark .foot{border-color:rgba(94,234,212,.18);color:#7b95b2}.dark .tag{border-color:rgba(94,234,212,.25);color:#9db6b1;background:rgba(255,255,255,.03)}
+.dark p,.dark .bullets li{color:#b7cee4}.dark .card{background:rgba(255,255,255,.04);border-color:rgba(94,234,212,.2)}.dark .card h3{color:#e8f0fc}.dark .card p{color:#b7cee4}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="page cover"><img src="cover.png" alt="Вибродиагностика — обложка кейса"></section>
+
+<!-- 2 SHORT -->
+<section class="page">
+<div class="header"><div class="brandline"><div class="mark">N</div><div><b>NORDEKOR</b><small>VIBRATION DIAGNOSTICS</small></div></div><div class="tag">Sanitized case study</div></div>
+<div class="kicker">01 / Коротко</div>
+<h2>«Тревога» — ещё не ответ</h2>
+<p class="lead">На заводе уже есть датчики, спектры и СКЗ. Но инженеру и директору часто показывают график и красную лампочку — без ответа: что сработало, можно ли верить данным и что делать дальше.</p>
+<div class="grid2" style="margin-top:6mm">
+  <div class="card warn"><div class="num">ПРОБЛЕМА</div><h3>Мониторинг есть, объяснения нет</h3><p>Порог показан, но не показано основание. Непонятно, это дефект, шум или нехватка данных.</p></div>
+  <div class="card accent"><div class="num">ПОДХОД</div><h3>Advisory-слой поверх мониторинга</h3><p>Канон измерения → ISO-зона → детерминированные правила → evidence → отчёт для человека.</p></div>
+</div>
+<div class="grid3" style="margin-top:5mm">
+  <div class="card"><div class="num">01</div><h3>Не выдумывать</h3><p>Нет rpm или коэффициентов — правило честно пропускается.</p></div>
+  <div class="card"><div class="num">02</div><h3>Объяснять</h3><p>У вывода есть бин спектра или индикатор, а не «модель сказала».</p></div>
+  <div class="card"><div class="num">03</div><h3>Не командовать</h3><p>Никаких записей в PLC. Решение остаётся за человеком.</p></div>
+</div>
+<div class="quote">Отчёт отвечает на вопрос «почему», а не только «что». <b>Advisory</b> означает рекомендацию, а не сертификацию дефекта.</div>
+<div class="grid2">
+  <div><h3>Что внутри</h3><ul class="bullets"><li>контракт измерения и честные <b>unavailable</b>;</li><li>конвейер: спектр → зона → правила → evidence;</li><li>как читать workbench и RAG-ответ;</li><li>границы: screening, не замена диагноста.</li></ul></div>
+  <div class="card"><div class="num">SCOPE</div><h3>Без клиентских данных</h3><p>Экраны — санитизированные снимки проекта на демо-данных. Реальные машины, заказчики и NDA-метрики не раскрываются.</p></div>
+</div>
+<div class="foot"><span>Вибродиагностика · case study</span><span>Advisory analytics</span><span class="pnum">02</span></div>
+</section>
+
+<!-- 3 INPUT -->
+<section class="page">
+<div class="header"><div class="brandline"><div class="mark">N</div><div><b>NORDEKOR</b><small>VIBRATION DIAGNOSTICS</small></div></div><div class="tag">Input contract</div></div>
+<div class="kicker">02 / Вход</div>
+<h2>Сначала — что именно измерено</h2>
+<p class="lead">Без нормального измерения любой «диагноз» — гадание. Поэтому первый слой — контракт, а не модель.</p>
+<table style="margin-top:3mm">
+<tr><th style="width:30%">Поле</th><th>Зачем нужно</th></tr>
+<tr><td><b>asset_id · tenant · site</b></td><td>Понять, к какой машине и точке относится измерение.</td></tr>
+<tr><td><b>timestamp</b></td><td>Привязать к смене и проверить свежесть.</td></tr>
+<tr><td><b>spectrum</b></td><td>Ось частот, амплитуда, шаг; отдельно — спектр огибающей.</td></tr>
+<tr><td><b>rpm</b></td><td>Без оборотов нельзя считать 1X/2X и подшипниковые частоты.</td></tr>
+<tr><td><b>payload_digest</b></td><td>Проверить, что данные не подменили после приёма.</td></tr>
+<tr><td><b>unavailable[]</b></td><td>Честно перечислить, чего нет: rpm, load, temperature.</td></tr>
+</table>
+<div class="code" style="margin-top:4mm"><span class="c">// фрагмент контракта, демонстрационные значения</span><br>{<br>&nbsp; <span class="k">"schema"</span>: <span class="m">"vibration-measurement.v1"</span>,<br>&nbsp; <span class="k">"asset_id"</span>: <span class="m">"P101"</span>, <span class="k">"timestamp"</span>: <span class="m">"2026-05-21T14:30:00Z"</span>,<br>&nbsp; <span class="k">"rpm"</span>: <span class="m">1500</span>, <span class="k">"spectrum"</span>: { <span class="k">"unit"</span>: <span class="m">"mm/s"</span>, <span class="k">"bins"</span>: <span class="m">5001</span> },<br>&nbsp; <span class="k">"payload_digest"</span>: <span class="m">"sha256:…"</span>,<br>&nbsp; <span class="k">"unavailable"</span>: [<span class="m">"load"</span>, <span class="m">"temperature"</span>]<br>}</div>
+<div class="callout" style="margin-top:5mm"><b>Принцип:</b> отсутствующее поле не заполняется «примерно». Оно попадает в <b>unavailable</b>, а правило, которому оно нужно, получает честный статус «не оценивалось».</div>
+<div class="foot"><span>Вибродиагностика · input</span><span>Contract before model</span><span class="pnum">03</span></div>
+</section>
+
+<!-- 4 PIPELINE -->
+<section class="page">
+<div class="header"><div class="brandline"><div class="mark">N</div><div><b>NORDEKOR</b><small>VIBRATION DIAGNOSTICS</small></div></div><div class="tag">Pipeline</div></div>
+<div class="kicker">03 / Конвейер</div>
+<h2>От сырого спектра до карточки отчёта</h2>
+<p class="lead" style="margin-bottom:3mm">Пять шагов, каждый с проверяемым выходом. LLM не принимает решение о дефекте.</p>
+<img class="arch" src="architecture.png" alt="Архитектура конвейера вибродиагностики">
+<div class="caption"><b>Архитектура.</b> Измерение нормализуется, проходит ISO-оценку и детерминированные правила; RAG и отчёт — отдельные слои.</div>
+<div class="flow">
+  <div class="step"><b>01 · ИЗМЕРЕНИЕ</b><span>спектр, rpm, digest</span></div><div class="arrow">›</div>
+  <div class="step"><b>02 · ISO</b><span>A/B/C/D по СКЗ</span></div><div class="arrow">›</div>
+  <div class="step"><b>03 · ПРАВИЛА</b><span>1X, BPFO, HF, люфт</span></div><div class="arrow">›</div>
+  <div class="step"><b>04 · EVIDENCE</b><span>бины и индикаторы</span></div><div class="arrow">›</div>
+  <div class="step"><b>05 · ЧЕЛОВЕК</b><span>решение и действие</span></div>
+</div>
+<div class="foot"><span>Вибродиагностика · pipeline</span><span>Deterministic core</span><span class="pnum">04</span></div>
+</section>
+
+<!-- 5 ISO -->
+<section class="page">
+<div class="header"><div class="brandline"><div class="mark">N</div><div><b>NORDEKOR</b><small>VIBRATION DIAGNOSTICS</small></div></div><div class="tag">ISO 10816-3</div></div>
+<div class="kicker">04 / Зоны</div>
+<h2>ISO 10816-3: где мы находимся</h2>
+<p class="lead">Зона — это язык, общий для инженера и руководителя. Но зона сама по себе не диагноз.</p>
+<table style="margin-top:4mm">
+<tr><th>Группа</th><th>Опора</th><th>A/B</th><th>B/C</th><th>C/D</th></tr>
+<tr><td><b>G1 (&gt;300 кВт)</b></td><td>rigid</td><td>2.3</td><td>4.5</td><td>7.1</td></tr>
+<tr><td><b>G1 (&gt;300 кВт)</b></td><td>flexible</td><td>3.5</td><td>7.1</td><td>11.2</td></tr>
+<tr><td><b>G2 (15–300 кВт)</b></td><td>rigid</td><td>1.4</td><td>2.8</td><td>4.5</td></tr>
+<tr><td><b>G2 (15–300 кВт)</b></td><td>flexible</td><td>2.3</td><td>4.5</td><td>7.1</td></tr>
+</table>
+<div class="grid2" style="margin-top:5mm">
+  <div class="card"><div class="num">ПРАВИЛО</div><h3>СКЗ → зона</h3><p><b>rms ≤ A/B</b> → A, <b>≤ B/C</b> → B, <b>≤ C/D</b> → C, иначе D.</p><div class="chips" style="margin-top:2mm"><span class="chip">mm/s</span><span class="chip cy">advisory</span></div></div>
+  <div class="card accent"><div class="num">ПРИМЕР · ДЕМО</div><h3>3.80 мм/с → зона C</h3><p>G2 · rigid: A/B 1.4, B/C 2.8, C/D 4.5. Значение 3.80 попадает в C — «предупреждение», не «диагноз».</p></div>
+</div>
+<div class="callout" style="margin-top:5mm"><b>Почему это важно:</b> зона отвечает «насколько сильно», но не «почему». Причину ищут правила и спектр — и всё равно оставляют человеку место для решения.</div>
+<div class="foot"><span>Вибродиагностика · ISO</span><span>Zone is language, not verdict</span><span class="pnum">05</span></div>
+</section>
+
+<!-- 6 RULES -->
+<section class="page">
+<div class="header"><div class="brandline"><div class="mark">N</div><div><b>NORDEKOR</b><small>VIBRATION DIAGNOSTICS</small></div></div><div class="tag">Rules / evidence</div></div>
+<div class="kicker">05 / Правила</div>
+<h2>Каждое срабатывание объяснимо</h2>
+<p class="lead">Правила детерминированные: одинаковый вход даёт одинаковый выход. У вывода есть индикатор или бин спектра.</p>
+<table style="margin-top:3mm">
+<tr><th>Семейство</th><th>Что проверяет</th><th>Ключевое условие</th></tr>
+<tr><td><b>hf.noise.rms</b></td><td>ВЧ-шум / износ</td><td>RMS ≥ 0.5 мм/с; alarm при ≥ 2.8 (G2)</td></tr>
+<tr><td><b>bearing.BPFO/BPFI/BSF/FTF</b></td><td>Дефект подшипника</td><td>нужны rpm, спектр, коэффициенты подшипника</td></tr>
+<tr><td><b>shaft.imbalance.1x</b></td><td>Дисбаланс (screening)</td><td>доминирующий пик 1X</td></tr>
+<tr><td><b>shaft.misalignment.2x</b></td><td>Несоосность (screening)</td><td>выраженная 2X и отношение 2X/1X</td></tr>
+<tr><td><b>shaft.looseness.*</b></td><td>Люфт / ослабление</td><td>субгармоники 0.5X / 0.33X</td></tr>
+<tr><td><b>electrical.2x_line</b></td><td>Электрическая природа</td><td>2× частота сети</td></tr>
+<tr><td><b>resonance.structural</b></td><td>Резонанс</td><td>нужна собственная частота</td></tr>
+</table>
+<div class="grid3" style="margin-top:4mm">
+  <div class="card good"><h3>Сработало</h3><p>Есть условие, значение и evidence. Можно проверить вручную.</p></div>
+  <div class="card warn"><h3>Пропущено</h3><p>Нет rpm/коэффициентов — правило не строит догадку.</p></div>
+  <div class="card"><h3>Не оценивалось</h3><p>Явный статус <b>not_assessable</b>; это не «норма».</p></div>
+</div>
+<div class="callout" style="margin-top:4mm"><b>Правило — не приговор.</b> Оно указывает на возможную природу сигнала; окончательное решение — за человеком и, при необходимости, за диагностом.</div>
+<div class="foot"><span>Вибродиагностика · rules</span><span>Explainable triggers</span><span class="pnum">06</span></div>
+</section>
+
+<!-- 7 WORKBENCH SCREENSHOT -->
+<section class="page">
+<div class="header"><div class="brandline"><div class="mark">N</div><div><b>NORDEKOR</b><small>VIBRATION DIAGNOSTICS</small></div></div><div class="tag">Product surface</div></div>
+<div class="kicker">06 / Workbench</div>
+<h2>Один экран: спектр, зона, правило, основание</h2>
+<p class="lead" style="margin-bottom:3mm">Так выглядит рабочее место диагноста: не «магический вердикт», а данные и проверяемые шаги.</p>
+<img class="shot" src="screens/workbench.png" alt="Санитизированный скриншот workbench: спектр, ISO-зона, правило и основание">
+<div class="caption"><b>Скриншот проекта на демо-данных.</b> P101, 3.80 мм/с, демо-правило <b>hf.noise.rms</b>. Не реальное показание оборудования.</div>
+<div class="grid4" style="margin-top:3mm">
+  <div class="card"><h3>1 · Сводка</h3><p>СКЗ и зона — быстрый контекст.</p></div>
+  <div class="card"><h3>2 · Спектр</h3><p>Пики и частоты — основание.</p></div>
+  <div class="card"><h3>3 · Правило</h3><p>Что именно сработало и почему.</p></div>
+  <div class="card"><h3>4 · Основание</h3><p>Ссылка на индикатор и ограничения.</p></div>
+</div>
+<div class="foot"><span>Вибродиагностика · workbench</span><span>Sanitized demo screenshot</span><span class="pnum">07</span></div>
+</section>
+
+<!-- 8 RAG -->
+<section class="page">
+<div class="header"><div class="brandline"><div class="mark">N</div><div><b>NORDEKOR</b><small>VIBRATION DIAGNOSTICS</small></div></div><div class="tag">Knowledge</div></div>
+<div class="kicker">07 / RAG</div>
+<h2>Методичка объясняет метод, а не ставит диагноз</h2>
+<p class="lead" style="margin-bottom:3mm">RAG-ответы идут отдельным контуром: только по документам, с ссылками на источник и страницу. Они не подменяют вывод правил.</p>
+<img class="shot" src="screens/rag-chat.png" alt="Санитизированный скриншот RAG-ответа с цитатами и источниками">
+<div class="caption"><b>Скриншот проекта на демо-данных.</b> Ответ по ГОСТ с нумерованными источниками и страницами; внутренние счётчики корпуса обрезаны.</div>
+<div class="grid3" style="margin-top:3mm">
+  <div class="card accent"><h3>Цитаты</h3><p>Каждый фрагмент — с документом и страницей.</p></div>
+  <div class="card"><h3>Разделение</h3><p>Методичка = знание; правило = расчёт; это не один «вердикт».</p></div>
+  <div class="card warn"><h3>Граница</h3><p>Ответ объясняет метод, но не доказывает дефект конкретной машины.</p></div>
+</div>
+<div class="foot"><span>Вибродиагностика · RAG</span><span>Citations, not verdict</span><span class="pnum">08</span></div>
+</section>
+
+<!-- 9 REPORT -->
+<section class="page">
+<div class="header"><div class="brandline"><div class="mark">N</div><div><b>NORDEKOR</b><small>VIBRATION DIAGNOSTICS</small></div></div><div class="tag">Report contract</div></div>
+<div class="kicker">08 / Отчёт</div>
+<h2>Карточка, которую можно проверить</h2>
+<p class="lead" style="margin-bottom:3mm">Отчёт собирается детерминированно и валидируется по схеме. У него есть статус, evidence и digest.</p>
+<div class="json">{<br>&nbsp; <span style="color:#5eead4">"schema"</span>: <span style="color:#fbbf24">"vibration-report.v1"</span>,<br>&nbsp; <span style="color:#5eead4">"outcome"</span>: <span style="color:#fbbf24">"advisory"</span>,<br>&nbsp; <span style="color:#5eead4">"data_checks"</span>: { <span style="color:#5eead4">"spectrum_present"</span>: true, <span style="color:#5eead4">"rpm_present"</span>: false },<br>&nbsp; <span style="color:#5eead4">"parameters"</span>: { <span style="color:#5eead4">"rms_mm_s"</span>: 3.8, <span style="color:#5eead4">"iso_zone"</span>: <span style="color:#fbbf24">"C"</span> },<br>&nbsp; <span style="color:#5eead4">"rules"</span>: [{ <span style="color:#5eead4">"id"</span>: <span style="color:#fbbf24">"hf.noise.rms"</span>, <span style="color:#5eead4">"status"</span>: <span style="color:#fbbf24">"triggered"</span> }],<br>&nbsp; <span style="color:#5eead4">"evidence"</span>: [<span style="color:#fbbf24">"indicator:rms_mm_s"</span>, <span style="color:#fbbf24">"peak_hz:118"</span>],<br>&nbsp; <span style="color:#5eead4">"unavailable"</span>: [<span style="color:#fbbf24">"rpm"</span>, <span style="color:#fbbf24">"load"</span>],<br>&nbsp; <span style="color:#5eead4">"audit"</span>: { <span style="color:#5eead4">"report_digest"</span>: <span style="color:#fbbf24">"sha256:…"</span> }<br>}</div>
+<div class="grid3" style="margin-top:4mm">
+  <div class="card good"><h3>digest</h3><p>Проверяет неизменность карточки.</p></div>
+  <div class="card"><h3>evidence_ref</h3><p>Связывает знание с источником, без копирования текста.</p></div>
+  <div class="card warn"><h3>not_assessable</h3><p>Если данных нет — так и написано, а не «норма».</p></div>
+</div>
+
+<div class="divider"></div>
+<div class="flow">
+  <div class="step"><b>01 · ДАННЫЕ</b><span>data_checks</span></div><div class="arrow">›</div>
+  <div class="step"><b>02 · ПРАВИЛА</b><span>rules + evidence</span></div><div class="arrow">›</div>
+  <div class="step"><b>03 · ЗНАНИЕ</b><span>RAG отдельно</span></div><div class="arrow">›</div>
+  <div class="step"><b>04 · ОТЧЁТ</b><span>report + digest</span></div><div class="arrow">›</div>
+  <div class="step"><b>05 · ЧЕЛОВЕК</b><span>решение</span></div>
+</div>
+<div class="grid2" style="margin-top:4mm">
+  <div class="card accent"><h3>Что проверяет валидатор</h3><p>Схему, обязательные поля, связь evidence → правило, статусы и digest. Ошибка схемы — отказ, а не «примерно ок».</p></div>
+  <div class="card"><h3>Что остаётся человеку</h3><p>Оценка контекста, осмотр, повторный замер и решение о вмешательстве. Отчёт — материал для решения.</p></div>
+</div>
+<div class="foot"><span>Вибродиагностика · report</span><span>Advisory by design</span><span class="pnum">09</span></div>
+</section>
+
+<!-- 10 LIMITS/GLOSSARY -->
+<section class="page">
+<div class="header"><div class="brandline"><div class="mark">N</div><div><b>NORDEKOR</b><small>VIBRATION DIAGNOSTICS</small></div></div><div class="tag">Limits</div></div>
+<div class="kicker">09 / Границы</div>
+<h2>Что этот кейс не обещает</h2>
+<p class="lead">Честный инженерный кейс начинается с ограничений, а не с «мы всё предскажем».</p>
+<div class="grid2" style="margin-top:4mm">
+  <div class="card warn"><div class="num">НЕ СЕРТИФИКАЦИЯ</div><h3>Screening, не приговор</h3><p>Отчёт не заменяет заключение специалиста и не сертифицирует дефект.</p></div>
+  <div class="card warn"><div class="num">НЕ ЗАМЕНА</div><h3>Не заменяет SCADA/ПАК</h3><p>Никаких команд в оборудование и записей в PLC из аналитики.</p></div>
+  <div class="card"><div class="num">ЗАВИСИТ ОТ ДАННЫХ</div><h3>Нужны спектр и rpm</h3><p>Нет полноты — правила честно пропускаются, покрытие падает.</p></div>
+  <div class="card"><div class="num">ДЕМО</div><h3>Синтетические примеры</h3><p>Экраны и цифры в кейсе — демонстрационные, не реальные показания.</p></div>
+</div>
+<div class="divider"></div>
+<h3>Короткий глоссарий</h3>
+<div class="grid3">
+  <div class="stat"><div class="l">СКЗ / RMS</div><div class="n">мм/с</div><div class="small">Среднеквадратичная виброскорость — база ISO-зоны.</div></div>
+  <div class="stat"><div class="l">1X / 2X</div><div class="n">× rpm</div><div class="small">Гармоники оборотной частоты: дисбаланс/несоосность (screening).</div></div>
+  <div class="stat"><div class="l">BPFO / BPFI</div><div class="n">подшипник</div><div class="small">Частоты дефектов подшипника; нужны коэффициенты.</div></div>
+  <div class="stat"><div class="l">Огибающая</div><div class="n">envelope</div><div class="small">Спектр огибающей помогает увидеть подшипниковые признаки.</div></div>
+  <div class="stat"><div class="l">Advisory</div><div class="n">рекомендация</div><div class="small">Не приказ оборудованию и не юридическое заключение.</div></div>
+  <div class="stat"><div class="l">Digest</div><div class="n">sha256</div><div class="small">Отпечаток данных/отчёта для проверки неизменности.</div></div>
+</div>
+<div class="foot"><span>Вибродиагностика · limits</span><span>Honest scope</span><span class="pnum">10</span></div>
+</section>
+
+<!-- 11 END -->
+<section class="page dark">
+<div class="header"><div class="brandline"><div class="mark">N</div><div><b>NORDEKOR</b><small>VIBRATION DIAGNOSTICS</small></div></div><div class="tag">Contact</div></div>
+<div class="kicker">10 / Дальше</div>
+<h2 style="font-size:29pt;color:#f2fbf9;max-width:160mm">Отчёт, который объясняет «почему»</h2>
+<p class="lead" style="color:#b7cee4;max-width:150mm">Если нужен разбор конвейера, демо workbench или обсуждение пилота — напишите. Код продукта, реальные данные и доступ к OT в публичный кейс не входят.</p>
+<div class="end"><div><div class="big" style="color:#f2fbf9">Вибродиагностика</div><div style="font-size:8pt;color:#9db6b1">ISO 10816-3 · deterministic rules · evidence-first · advisory</div></div><div style="text-align:right;font-size:8pt;color:#9db6b1;line-height:2">nordicore.ru<br>github.com/veless222<br>github.com/veless222/vibro-diagnostics-case</div></div>
+<div class="grid3" style="margin-top:10mm">
+  <div class="card" style="background:rgba(255,255,255,.04);border-color:rgba(94,234,212,.2)"><h3 style="color:#f2fbf9">Кейс</h3><p style="color:#b7cee4">PDF и исходные схемы — в репозитории.</p></div>
+  <div class="card" style="background:rgba(255,255,255,.04);border-color:rgba(94,234,212,.2)"><h3 style="color:#f2fbf9">Лицензия</h3><p style="color:#b7cee4">CC BY-NC-ND 4.0: делиться с атрибуцией, без коммерции и производных.</p></div>
+  <div class="card" style="background:rgba(255,255,255,.04);border-color:rgba(245,158,11,.2)"><h3 style="color:#f2fbf9">Граница</h3><p style="color:#b7cee4">Screening/advisory. Не сертификация и не запись в PLC.</p></div>
+</div>
+
+<div class="divider" style="background:rgba(94,234,212,.18)"></div>
+<div class="grid2">
+  <div><h3 style="color:#f2fbf9">Что обсудить</h3><ul class="bullets"><li>пилот на нескольких машинах и точках;</li><li>формат выгрузки спектров и rpm;</li><li>роли: инженер, диагност, руководитель.</li></ul></div>
+  <div><h3 style="color:#f2fbf9">Формат</h3><ul class="bullets"><li>разбор конвейера и workbench;</li><li>демо на синтетических данных;</li><li>без доступа к реальному OT.</li></ul></div>
+</div>
+<div class="foot" style="border-color:rgba(94,234,212,.18);color:#7b95b2"><span>Вибродиагностика · sanitized case study · 2026</span><span>CC BY-NC-ND 4.0</span><span class="pnum">11</span></div>
+</section>
+
+</body></html>

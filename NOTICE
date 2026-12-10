@@ -12,9 +12,10 @@ purposes, without remixing or creating derivatives. Commercial use, resale,
 sublicensing and derivative works require separate written permission.
 
 Scope:
-- This repository contains documentation, diagrams, a PDF and a demo screenshot.
+- This repository contains documentation, diagrams, a PDF, HTML source, a social preview and sanitized screenshots.
 - It does NOT contain the product source code, live data, client data or API access.
-- The demo screenshot uses synthetic/demo data; it is not a real equipment reading.
+- The screenshots use synthetic/demo data; they are not real equipment readings.
+- Third-party logos and client data are intentionally not included.
 - Product names, logos and trademarks remain the property of their owners and are
   not licensed under CC BY-NC-ND 4.0.
 
